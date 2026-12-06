@@ -2,203 +2,203 @@
 
 # Digital Habit Breaker
 
-**Bilinçsiz ekran alışkanlıklarını farkındalığa ve sağlıklı rutinlere dönüştüren iOS uygulaması.**
+**An iOS digital wellbeing app that transforms unconscious screen habits into mindful pauses and healthier daily routines.**
 
 [![Platform](https://img.shields.io/badge/Platform-iOS%2018.5%2B-0A84FF?style=for-the-badge&logo=apple&logoColor=white)](https://developer.apple.com/ios/)
 [![Swift](https://img.shields.io/badge/Swift-5.0-F05138?style=for-the-badge&logo=swift&logoColor=white)](https://swift.org/)
 [![UI](https://img.shields.io/badge/Framework-SwiftUI%20%2B%20Charts-4A90E2?style=for-the-badge)](https://developer.apple.com/xcode/swiftui/)
-[![Architecture](https://img.shields.io/badge/Architecture-MVVM-7ED321?style=for-the-badge)](#mimari-ve-klasör-yapısı)
-[![Privacy](https://img.shields.io/badge/Privacy-On--Device%20First-2ECC71?style=for-the-badge)](#gizlilik-ve-veri-yönetimi)
+[![Architecture](https://img.shields.io/badge/Architecture-MVVM-7ED321?style=for-the-badge)](#architecture--project-structure)
+[![Privacy](https://img.shields.io/badge/Privacy-On--Device%20First-2ECC71?style=for-the-badge)](#privacy--data-management)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
 
 <br />
 
-[Özellikler](#-özellikler) · [Teknoloji Yığını](#-teknoloji-yığını) · [Mimari](#-mimari-ve-klasör-yapısı) · [Kurulum](#-kurulum) · [Geliştirici Notları](#-geliştirici-notları) · [Katkıda Bulunma](#-katkıda-bulunma)
+[Features](#-features) · [Tech Stack](#-tech-stack) · [Architecture](#-architecture--project-structure) · [Getting Started](#-getting-started) · [Developer Notes](#-developer-notes) · [Contributing](#-contributing)
 
 </div>
 
 ---
 
-## Proje Hakkında
+## Overview
 
-**Digital Habit Breaker**, telefon kullanımını yalnızca kısıtlamak yerine *farkındalık* kazandırmayı hedefleyen, **SwiftUI** ile geliştirilmiş yerel (native) bir iOS dijital iyi oluş (digital wellbeing) uygulamasıdır.
+**Digital Habit Breaker** is a native **SwiftUI** digital wellbeing app for iOS designed around *mindful awareness* rather than rigid screen blocking alone.
 
-Günlük ekran süresi takibini; rehberli nefes egzersizleri, ekran dışı alternatif aktivite önerileri, ruh hali/yansıma günlüğü ve seri (streak) mekanikleriyle birleştirerek otomatikleşmiş dijital alışkanlık döngülerini kırmaya yardımcı olur.
+By combining daily screen time tracking with guided breathing exercises, curated offline alternatives, mood/reflection journaling, and streak mechanics, it helps users interrupt automatic phone-checking loops and build healthier digital habits.
 
 > [!NOTE]
-> Uygulama arayüzü tamamen **Türkçe** olarak tasarlanmıştır ve **iOS Simülatör** üzerinde dahili `MockDataService` desteği sayesinde ekstra Apple Developer yetkisi gerekmeden doğrudan test edilebilir.
+> The in-app UI is currently localized in **Turkish** (`Bugün`, `İçgörüler`, `Duraklama`, `Alternatifler`, `İlerleme`) and runs out of the box on the **iOS Simulator** via the built-in `MockDataService` without requiring special Screen Time entitlements.
 
 ---
 
-## Özellikler
+## Features
 
-Uygulama 5 ana sekme ve arka plan servis katmanı etrafında şekillenmiştir:
+The application is structured around 5 core tabs and a background service layer:
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>☀️ Bugün (Today)</h3>
+      <h3>☀️ Today (<code>Bugün</code>)</h3>
       <ul>
-        <li>Günün saatine göre dinamik karşılama ve günlük dijital sağlık ipuçları</li>
-        <li>Günlük ekran süresi özeti ve hedef ilerleme takibi</li>
-        <li>En çok kullanılan uygulamalar listesi (oturum sayısı ve süre bazlı)</li>
-        <li>Hızlı <strong>Mindful Duraklama</strong> tetikleyicisi</li>
-        <li><code>FamilyControls</code> yetkilendirme durumu ve izin kartı</li>
+        <li>Time-of-day dynamic greeting and daily digital wellness tips</li>
+        <li>Daily screen time summary and goal progress tracking</li>
+        <li>Most-used apps breakdown by session count and duration</li>
+        <li>Quick-launch <strong>Mindful Pause</strong> trigger card</li>
+        <li><code>FamilyControls</code> authorization status and permission card</li>
       </ul>
     </td>
     <td width="50%" valign="top">
-      <h3>📊 İçgörüler (Insights)</h3>
+      <h3>📊 Insights (<code>İçgörüler</code>)</h3>
       <ul>
-        <li><code>Swift Charts</code> ile görselleştirilmiş kullanım grafikleri</li>
-        <li>Günlük / haftalık vb. zaman aralığı seçimi</li>
-        <li>En yoğun kullanım saatleri (Peak Usage) analizi</li>
-        <li>Alışkanlık örüntüleri (Habit Patterns) ve verimlilik metrikleri</li>
+        <li>Interactive usage charts powered by <code>Swift Charts</code></li>
+        <li>Switchable timeframes (daily, weekly, etc.)</li>
+        <li>Peak usage hours analysis</li>
+        <li>Habit pattern detection and productivity metrics</li>
       </ul>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3>⏸️ Mindful Duraklama (Pause)</h3>
+      <h3>⏸️ Mindful Pause (<code>Duraklama</code>)</h3>
       <ul>
-        <li>Özelleştirilebilir <strong>Nefes Egzersizi</strong> (nefes al / tut / ver süreleri ve döngü sayısı)</li>
-        <li>Haptic geri bildirimli rehberli oturum zamanlayıcısı</li>
-        <li>Oturum istatistikleri ve tamamlama kutlama ekranı</li>
-        <li>Duraklama sonrası doğrudan alternatif aktivitelere geçiş</li>
+        <li>Customizable <strong>Breathing Exercise</strong> (inhale / hold / exhale durations and cycle count)</li>
+        <li>Guided session timer with haptic feedback</li>
+        <li>Session analytics and completion celebration view</li>
+        <li>Direct transition into offline alternative activities</li>
       </ul>
     </td>
     <td width="50%" valign="top">
-      <h3>🌿 Alternatifler (Alternatives)</h3>
+      <h3>🌿 Alternatives (<code>Alternatifler</code>)</h3>
       <ul>
-        <li>8 farklı kategoride (Hızlı, Uzun, Sabah, Akşam, Fiziksel, Farkındalık, Sosyal, Yaratıcı) küratörlü aktivite veritabanı</li>
-        <li>Günlük Meydan Okuma (Daily Challenge) kartı</li>
-        <li>Tamamlanan aktiviteler için puanlama, not alma ve analiz özeti</li>
+        <li>Curated offline activity database across 8 categories (Quick, Longer, Morning, Evening, Physical, Mindfulness, Social, Creative)</li>
+        <li>Daily Challenge card to encourage habit replacement</li>
+        <li>Activity rating, notes, and completion analytics</li>
       </ul>
     </td>
   </tr>
 </table>
 
-### 📈 İlerleme ve Kişisel Gelişim (`Progress`)
-- **İlerleme Halkaları:** Ekran süresi, mindful duraklama ve alternatif aktivite hedefleri için görsel halkalar.
-- **Hedef ve Seri Takibi:** Özel hedefler oluşturma, mevcut ve en uzun seri (streak) takibi.
-- **Başarımlar & Ruh Hali:** Kilit açılabilir rozetler, haftalık ruh hali (mood) kaydı ve haftalık yansıma (reflection) soruları.
+### 📈 Progress & Personal Growth (`İlerleme`)
+- **Progress Rings:** Visual rings tracking screen time, mindful pauses, and alternative activities.
+- **Goals & Streaks:** Custom goal creation alongside current and longest streak tracking.
+- **Achievements & Mood:** Unlockable badges, weekly mood check-ins, and guided weekly reflection prompts.
 
-### 🔔 Akıllı Bildirimler ve Arka Plan Görevleri
-- Sabah hedefi, öğle kontrolü ve akşam değerlendirmesi için zamanlanmış bildirim tercihleri (`NotificationSettingsView`).
-- `BGAppRefreshTask` tabanlı periyodik ekran süresi kontrolü, veri senkronizasyonu ve hatırlatıcı akışı (`BackgroundTaskService`).
+### 🔔 Smart Notifications & Background Tasks
+- Configurable daily check-ins for morning intentions, midday check-ins, and evening reviews (`NotificationSettingsView`).
+- Periodic background monitoring, data sync, and reminder scheduling via `BGAppRefreshTask` (`BackgroundTaskService`).
 
 ---
 
-## Teknoloji Yığını
+## Tech Stack
 
-| Katman | Kullanılan Teknoloji |
+| Layer | Technologies |
 | :--- | :--- |
-| **Arayüz** | `SwiftUI`, `Charts` (Swift Charts) |
-| **Ekran Süresi & Kısıtlama** | `FamilyControls`, `DeviceActivity`, `ManagedSettings` |
-| **Veri Kalıcılığı & Senkronizasyon** | `CoreData` (kod tabanlı `NSManagedObjectModel`), `NSPersistentCloudKitContainer` |
-| **Reaktif Akış** | `Combine`, Swift Concurrency (`async/await`, `@MainActor`) |
-| **Bildirim & Arka Plan** | `UserNotifications`, `BackgroundTasks` |
-| **Minimum Hedef** | iOS 18.5+ · Swift 5 |
+| **UI & Visualization** | `SwiftUI`, `Charts` (Swift Charts) |
+| **Screen Time & Controls** | `FamilyControls`, `DeviceActivity`, `ManagedSettings` |
+| **Persistence & Sync** | `CoreData` (programmatic `NSManagedObjectModel`), `NSPersistentCloudKitContainer` |
+| **Reactive & Async** | `Combine`, Swift Concurrency (`async/await`, `@MainActor`) |
+| **Notifications & Background** | `UserNotifications`, `BackgroundTasks` |
+| **Deployment Target** | iOS 18.5+ · Swift 5 |
 
 ---
 
-## Mimari ve Klasör Yapısı
+## Architecture & Project Structure
 
-Proje, özellik odaklı (**Feature-based**) modüler **MVVM** mimarisiyle düzenlenmiştir:
+The codebase follows a **feature-based modular MVVM** architecture:
 
 ```text
 Digital Habit Breaker/
-├── Digital_Habit_BreakerApp.swift        # Uygulama giriş noktası & Core Data context enjeksiyonu
-├── ContentView.swift                     # 5 sekmeli ana TabView yapısı
+├── Digital_Habit_BreakerApp.swift        # App entry point & Core Data context injection
+├── ContentView.swift                     # Root 5-tab TabView navigation
 ├── Core/
-│   ├── Constants/                        # Renk paleti (AppColors) ve sabitler (AppConstants)
-│   ├── Data/                             # Programatik Core Data şeması (CoreDataModelBuilder)
-│   └── Extensions/                       # SwiftUI View yardımcıları
+│   ├── Constants/                        # Color palette (AppColors) & UI/goal constants (AppConstants)
+│   ├── Data/                             # Programmatic Core Data schema (CoreDataModelBuilder)
+│   └── Extensions/                       # SwiftUI View extensions
 ├── Features/
-│   ├── Today/                            # Günlük özet ekranı, ViewModel ve kart bileşenleri
-│   ├── Insights/                         # Grafikler, yoğun saatler ve örüntü analizi
-│   ├── Pause/                            # Nefes egzersizi, ayarlar ve kutlama akışı
-│   ├── Alternatives/                     # Kategori bazlı offline aktivite veritabanı ve günlük görevler
-│   ├── Progress/                         # Halkalar, hedefler, seriler, başarımlar ve ruh hali
-│   └── Settings/                         # Bildirim izinleri ve tercih ekranı
+│   ├── Today/                            # Daily dashboard, ViewModel, and summary cards
+│   ├── Insights/                         # Usage charts, peak hours, and habit patterns
+│   ├── Pause/                            # Guided breathing timer, pattern settings, and celebration flow
+│   ├── Alternatives/                     # Categorized offline activity database and daily challenges
+│   ├── Progress/                         # Progress rings, goals, streaks, achievements, and mood/reflection
+│   └── Settings/                         # Notification permissions and schedule preferences
 └── Services/
-    ├── DataManager.swift                 # Core Data + CloudKit container yönetimi
-    ├── ScreenTimeService.swift           # FamilyControls / DeviceActivity entegrasyonu (+ Simulator mock)
-    ├── NotificationService.swift         # Yerel bildirim planlama ve yetkilendirme
-    ├── BackgroundTaskService.swift       # BGTaskScheduler kayıt ve periyodik görev yönetimi
-    ├── PrivacyService.swift              # Rıza, veri saklama süresi ve veri silme/dışa aktarma ayarları
-    └── MockDataService.swift             # Simülatör geliştirme ortamı için örnek veri üreticisi
+    ├── DataManager.swift                 # Core Data + CloudKit container management
+    ├── ScreenTimeService.swift           # FamilyControls / DeviceActivity integration (+ Simulator mock)
+    ├── NotificationService.swift         # Local notification authorization and scheduling
+    ├── BackgroundTaskService.swift       # BGTaskScheduler registration and periodic refresh handlers
+    ├── PrivacyService.swift              # Consent, data retention (7–365 days), export & deletion controls
+    └── MockDataService.swift             # Sample data generator for Simulator development
 ```
 
 ---
 
-## Kurulum
+## Getting Started
 
-### Gereksinimler
-- **macOS** ve **Xcode 16+** (iOS 18.5 SDK)
-- Gerçek cihazda `FamilyControls` / CloudKit özelliklerini denemek için **Apple Developer** hesabı (Simülatör için gerekli değildir)
+### Prerequisites
+- **macOS** with **Xcode 16+** (iOS 18.5 SDK)
+- An **Apple Developer** account if testing `FamilyControls` / CloudKit on a physical device *(not required for Simulator)*
 
-### Adımlar
+### Installation
 
-1. **Depoyu klonlayın:**
+1. **Clone the repository:**
    ```bash
    git clone https://github.com/Saityce/digital-habit-breaker.git
    cd digital-habit-breaker
    ```
 
-2. **Xcode ile açın:**
+2. **Open in Xcode:**
    ```bash
    open "Digital Habit Breaker.xcodeproj"
    ```
 
-3. **Signing & Identifier ayarlarını güncelleyin (gerekirse):**
-   - Xcode'da proje hedefini (**Digital Habit Breaker**) seçin → **Signing & Capabilities**.
-   - Kendi **Team** ve benzersiz **Bundle Identifier** değerinizi seçin.
-   - CloudKit / App Groups / Background Tasks kullanacaksanız aşağıdaki dosyalardaki tanımlayıcıları kendi bundle ID'nize göre güncelleyin:
-     - `Services/DataManager.swift` (`iCloud.*` ve `group.*` container tanımları)
-     - `Services/BackgroundTaskService.swift` (`BGTaskScheduler` görev kimlikleri)
+3. **Configure Signing & Identifiers (if needed):**
+   - Select the **Digital Habit Breaker** target → **Signing & Capabilities**.
+   - Choose your own **Team** and a unique **Bundle Identifier**.
+   - If enabling CloudKit, App Groups, or Background Tasks on a device, update the container/task identifiers to match your bundle ID in:
+     - `Services/DataManager.swift` (`iCloud.*` and `group.*` identifiers)
+     - `Services/BackgroundTaskService.swift` (`BGTaskScheduler` task identifiers)
 
-4. **Çalıştırın:**
-   - Bir **iOS Simulator** (ör. iPhone 16) seçip `Cmd + R` ile başlatın.
-
----
-
-## Gizlilik ve Veri Yönetimi
-
-- **Cihaz İçi Öncelik:** Kullanıcı hedefleri, duraklama kayıtları ve aktivite verileri cihaz içi Core Data veritabanında saklanır.
-- **Şeffaf Kontroller:** `PrivacyService` üzerinden açık rıza, veri saklama süresi (7–365 gün) ve veri temizleme/dışa aktarma altyapısı tanımlıdır.
-- **Simülatör Desteği:** `#if targetEnvironment(simulator)` derleme koşulları sayesinde gerçek ekran süresi verisi olmadan güvenli test yapılabilir.
+4. **Build and Run:**
+   - Select an **iOS Simulator** (e.g., iPhone 16) and press `Cmd + R`.
 
 ---
 
-## Geliştirici Notları
+## Privacy & Data Management
 
-Bu proje aktif gelişim sürecindedir. Gerçek cihazda tam Screen Time raporlaması ve App Group / CloudKit senkronizasyonu için:
-- Apple Developer Portal üzerinden **Family Controls** entitlement onayının alınması,
-- `Digital_Habit_Breaker.entitlements` dosyasına ilgili App Group / iCloud / Family Controls yetkilerinin eklenmesi,
-- `ScreenTimeService.loadRealScreenTimeData()` içinde `DeviceActivityReport` uzantısı ile gerçek cihaz verisinin bağlanması önerilir.
-
----
-
-## Katkıda Bulunma
-
-Katkılarınız memnuniyetle karşılanır!
-
-1. Projeyi fork'layın
-2. Yeni bir özellik dalı oluşturun (`git checkout -b feature/yeni-ozellik`)
-3. Değişikliklerinizi commit edin (`git commit -m "feat: yeni özellik açıklaması"`)
-4. Dalınızı push edin (`git push origin feature/yeni-ozellik`)
-5. Bir **Pull Request** açın
+- **On-Device First:** User goals, mindful pause logs, and activity history are stored locally in Core Data.
+- **Transparent Controls:** `PrivacyService` provides consent state, configurable retention periods (7–365 days), and data export/deletion hooks.
+- **Simulator-Safe Testing:** `#if targetEnvironment(simulator)` guards allow full UI and flow testing without live Screen Time permissions.
 
 ---
 
-## Lisans
+## Developer Notes
 
-Bu proje [MIT Lisansı](LICENSE) ile lisanslanmıştır.
+This project is under active development. For full Screen Time reporting and CloudKit / App Group syncing on physical devices:
+- Request and enable the **Family Controls** capability in the Apple Developer Portal.
+- Add the corresponding App Group, iCloud, and Family Controls keys to `Digital_Habit_Breaker.entitlements`.
+- Connect a `DeviceActivityReport` extension inside `ScreenTimeService.loadRealScreenTimeData()`.
+
+---
+
+## Contributing
+
+Contributions are welcome!
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/your-feature`)
+3. Commit your changes (`git commit -m "feat: describe your change"`)
+4. Push to the branch (`git push origin feature/your-feature`)
+5. Open a **Pull Request**
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 
 <div align="center">
 
-Ekranla daha bilinçli bir ilişki için geliştirildi.
+Built for a more intentional relationship with screens.
 
 </div>
